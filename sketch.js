@@ -2,6 +2,9 @@
 // Amrita Chakraborty and Hawraa Al Ibrahim
 // Dec 2nd, 2026
 //
+// resources:
+// https://www.youtube.com/watch?v=TwWZwS8iBrw - the video for platformer basics
+
 
 
 
@@ -19,29 +22,34 @@ let p = {
   update: function(){
     if (!p.onGround){
       this.vy += 3; // gravity
-      this.y = this.vy;
-      if ((keyIsDown('ArrowUp') === true) || (keyIsDown('w') === true)) {
-        this.vy -=0.9;
-      }
-      if ((keyIsDown('ArrowDown') === true) || (keyIsDown('s') === true)) {
-        this.vy +=0.9;
-      }
-      if ((keyIsDown('ArrowRight') === true) || (keyIsDown('d') === true)) {
-        this.vx +=0.9;
-      }
-      if ((keyIsDown('ArrowLeft') === true) || (keyIsDown('a') === true)) {
-        this.vx -=0.9;
+      if ((keyIsDown(UP_ARROW) === true)) {
+        p.jump = true;
+        p.onGround = false;
+        p.vy = -5;
       }
     }
+    if ((keyIsDown(RIGHT_ARROW) === true) ) {
+      
+      this.vx +=0.9;
+      
+    }
+    if ((keyIsDown(LEFT_ARROW) === true)) {
+      
+      this.vx -=0.9;
+      
+    }
+    this.y = this.vy;
+    this.x += this.vx;
+    this.x *= 0.9;
+    
   }
 }
 
 
 
 async function setup() {
-  createCanvas(600, 400);
-  // Help blind or low-vision users understand your sketch
-  describe("A 400 by 400 pixel gray canvas.");
+  createCanvas(windowWidth, windowHeight);
+
   r1 = new rectangle(10, 350, 500, 20)
 }
 
