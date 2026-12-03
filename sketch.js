@@ -17,23 +17,23 @@ let p = {
   h: 50,
   onGround: false,
   draw: function(){
-  rect(this.x, this.y, this.w, this.h)
+    rect(this.x, this.y, this.w, this.h);
   },
   update: function(){
     if (!p.onGround){
       this.vy += 3; // gravity
-      if ((keyIsDown(UP_ARROW) === true)) {
+      if (keyIsDown(UP_ARROW) === true) {
         p.jump = true;
         p.onGround = false;
         p.vy = -5;
       }
     }
-    if ((keyIsDown(RIGHT_ARROW) === true) ) {
+    if (keyIsDown(RIGHT_ARROW) === true) {
       
       this.vx +=0.9;
       
     }
-    if ((keyIsDown(LEFT_ARROW) === true)) {
+    if (keyIsDown(LEFT_ARROW) === true) {
       
       this.vx -=0.9;
       
@@ -43,14 +43,14 @@ let p = {
     this.x *= 0.9;
     
   }
-}
+};
 
 
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
 
-  r1 = new rectangle(10, 350, 500, 20)
+  r1 = new rectangle(10, 350, 500, 20);
 }
 
 function draw() {
@@ -80,7 +80,7 @@ function rectColliding(rect1, rect2){
   
   else{
     //no collision
-    return false
+    return false;
   }
   
 }
@@ -92,6 +92,6 @@ function rectangle( x, y, w, h){
   this.h = h;
 
   this.draw = function(){
-    rect(this.x, this.y, this.w, this.h)
-  }
+    rect(this.x, this.y, this.w, this.h);
+  };
 }
