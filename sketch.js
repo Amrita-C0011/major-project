@@ -4,6 +4,12 @@
 //
 // resources:
 // https://www.youtube.com/watch?v=TwWZwS8iBrw - the video for platformer basics
+// https://www.youtube.com/watch?v=urR596FsU68&list=PLRqwX-V7Uu6akvoNKE4GAxf6ZeBYoJ4uh - matter js 
+// https://www.youtube.com/watch?v=cLXNxn5N-2Y - p5js X matterJS tutorial
+
+
+
+
 
 
 
@@ -20,7 +26,8 @@ let p = {
   },
   update: function(){
     if (!p.onGround){
-      this.vy += 3; // gravity
+      this.vy += 0.1; //gravity
+      this.y += this.vy;
       if (keyIsDown(UP_ARROW) === true) {
         p.jump = true;
         p.onGround = false;
@@ -37,7 +44,7 @@ let p = {
       this.vx -=0.9;
       
     }
-    this.y = this.vy;
+    
     this.x += this.vx;
     this.x *= 0.9;
     
