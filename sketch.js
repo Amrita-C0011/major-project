@@ -7,97 +7,154 @@
 // https://www.youtube.com/watch?v=urR596FsU68&list=PLRqwX-V7Uu6akvoNKE4GAxf6ZeBYoJ4uh - matter js 
 // https://www.youtube.com/watch?v=cLXNxn5N-2Y - p5js X matterJS tutorial
 
+const {Engine, Body, Bodies, Composite, Render, Runner} = Matter;
+
+let engine;
+function setup () {
+  noCanvas();
+  engine  = Engine.create();
+}
 
 
 
 
 
 
-let p = {
-  x: 100,
-  y: 100,
-  vx: 0,
-  vy: 0,
-  w: 30,
-  h: 50,
-  onGround: false,
-  draw: function(){
-    rect(this.x, this.y, this.w, this.h);
-  },
-  update: function(){
-    if (!p.onGround){
-      this.vy += 0.1; //gravity
-      this.y += this.vy;
-      if (keyIsDown(UP_ARROW) === true) {
-        p.jump = true;
-        p.onGround = false;
-        p.vy = -5;
-      }
-    }
-    if (keyIsDown(RIGHT_ARROW) === true) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// let p = {
+//   x: 100,
+//   y: 100,
+//   vx: 0,
+//   vy: 0,
+//   w: 30,
+//   h: 50,
+//   onGround: false,
+//   draw: function(){
+//     rect(this.x, this.y, this.w, this.h);
+//   },
+//   update: function(){
+//     if (!p.onGround){
+//       this.vy += 0.1; //gravity
+//       this.y += this.vy;
+//       if (keyIsDown(UP_ARROW) === true) {
+//         p.jump = true;
+//         p.onGround = false;
+//         p.vy = -5;
+//       }
+//     }
+//     if (keyIsDown(RIGHT_ARROW) === true) {
       
-      this.vx +=0.9;
+//       this.vx +=0.9;
       
-    }
-    if (keyIsDown(LEFT_ARROW) === true) {
+//     }
+//     if (keyIsDown(LEFT_ARROW) === true) {
       
-      this.vx -=0.9;
+//       this.vx -=0.9;
       
-    }
+//     }
     
-    this.x += this.vx;
-    this.x *= 0.9;
+//     this.x += this.vx;
+//     this.x *= 0.9;
     
-  }
-};
+//   }
+// };
 
 
 
-async function setup() {
-  createCanvas(windowWidth, windowHeight);
+// async function setup() {
+//   createCanvas(windowWidth, windowHeight);
 
-  r1 = new rectangle(10, 350, 500, 20);
-}
+//   r1 = new rectangle(10, 350, 500, 20);
+// }
 
-function draw() {
-  background(220);
-  p.update();
+// function draw() {
+//   background(220);
+//   p.update();
 
-  if (rectColliding(p, r1)){
-    p.vy = 0;
-    p.onGround = true;
-  }
+//   if (rectColliding(p, r1)){
+//     p.vy = 0;
+//     p.onGround = true;
+//   }
 
   
-  p.draw();
-  r1.draw();
-}
+//   p.draw();
+//   r1.draw();
+// }
 
-function rectColliding(rect1, rect2){
-  if (
-    rect1.x < rect2.x + rect2.w &&
-    rect2.x < rect1.x + rect1.w &&
-    rect1.y < rect2.y + rect2.h &&
-    rect2.y < rect1.y + rect1.h 
-  ){
-    // collision detected
-    return true;
-  }
+// function rectColliding(rect1, rect2){
+//   if (
+//     rect1.x < rect2.x + rect2.w &&
+//     rect2.x < rect1.x + rect1.w &&
+//     rect1.y < rect2.y + rect2.h &&
+//     rect2.y < rect1.y + rect1.h 
+//   ){
+//     // collision detected
+//     return true;
+//   }
   
-  else{
-    //no collision
-    return false;
-  }
+//   else{
+//     //no collision
+//     return false;
+//   }
   
-}
+// }
 
-function rectangle( x, y, w, h){
-  this.x = x;
-  this.y = y;
-  this.w = w;
-  this.h = h;
+// function rectangle( x, y, w, h){
+//   this.x = x;
+//   this.y = y;
+//   this.w = w;
+//   this.h = h;
 
-  this.draw = function(){
-    rect(this.x, this.y, this.w, this.h);
-  };
-}
+//   this.draw = function(){
+//     rect(this.x, this.y, this.w, this.h);
+//   };
+// }
