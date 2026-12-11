@@ -6,26 +6,39 @@
 // https://www.youtube.com/watch?v=TwWZwS8iBrw - the video for platformer basics
 // https://www.youtube.com/watch?v=urR596FsU68&list=PLRqwX-V7Uu6akvoNKE4GAxf6ZeBYoJ4uh - matter js 
 // https://www.youtube.com/watch?v=cLXNxn5N-2Y - p5js X matterJS tutorial
+// https://brm.io/matter-js/docs/ - matterJS references 
 
+
+
+//creating a canvas and rendering it and engine for starter
 const {Engine, Body, Bodies, Composite, Render, Runner} = Matter;
 
-let engine;
-let render;
+let engine, render, runner, box, ground;
+
 function setup () {
   noCanvas();
   engine  = Engine.create();
   render = Render.create({
     element: document.body,
-    engine: engine
+    engine: engine,
+    options: {
+      width: 400,
+      height: 400
+    }
   });
-  Render.run (render);
+
+  // create characters
+  fill("white");
+  box = Bodies.rectangle(render.options.width / 2, render.options.height /2, 50, 50);
+  ground = Bodies.rectangle ( 200, 300 , 400, 10, {isStatic : true} ); // isStatic{} keeps the engine from applying to it
+  Composite.add (engine.world, [box,ground]);
+  Render.run (render); 
+
+  //getting the character to move using runner (adds the physics by continuously updation the the matter.engine)
+  runner = Runner.create();
+  Runner.run(runner, engine);
+
 }
-
-
-
-
-
-
 
 
 
