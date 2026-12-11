@@ -14,10 +14,11 @@ let render;
 function setup () {
   noCanvas();
   engine  = Engine.create();
-  render = Render.create(){
-    element: 
-
-  }
+  render = Render.create({
+    element: document.body,
+    engine: engine
+  });
+  Render.run (render);
 }
 
 
