@@ -7,12 +7,20 @@
 // https://www.youtube.com/watch?v=urR596FsU68&list=PLRqwX-V7Uu6akvoNKE4GAxf6ZeBYoJ4uh - matter js 
 // https://www.youtube.com/watch?v=cLXNxn5N-2Y - p5js X matterJS tutorial
 // https://brm.io/matter-js/docs/ - matterJS references 
-// https://www.youtube.com/watch?v=Mg7ibYWhjPI - parallax scrollig tutorial
+// https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrollig tutorial
+
+const CANVAS = document.getElementById("canvas1");
+const CTX = CANVAS.getContext("2d");  
 
 
 class Cat {
-  constructor(){
-  
+  constructor(name){
+    this.catName = name;
+    this.catX = x;
+    this.catY = y;
+    // this.catHeight = ;
+    // this.catWidth = ;
+
   }
   
   display(){
@@ -50,8 +58,11 @@ class Ground{
 }
 
 class Coin{
-  constructor(){
-
+  constructor(x, y){
+    this.coinX = x;
+    this.coinY = y;
+    // this.coinHeight = ;
+    // this.coinWidth = ;
   }
 
   display(){
