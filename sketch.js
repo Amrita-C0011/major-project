@@ -9,9 +9,10 @@
 // https://brm.io/matter-js/docs/ - matterJS references 
 // https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrollig tutorial
 
-const CANVAS = document.getElementById("canvas1");
-const CTX = CANVAS.getContext("2d");  
-
+const CANVAS = document.getElementById('canvas1');
+const CTX = CANVAS.getContext('2d');
+const CANVAS_WIDTH = CANVAS.width = 800;
+const CANVAS_HEIGHT = CANVAS.height = 700;
 
 class Cat {
   constructor(name){
