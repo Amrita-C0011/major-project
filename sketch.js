@@ -9,10 +9,30 @@
 // https://brm.io/matter-js/docs/ - matterJS references 
 // https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrollig tutorial
 
+
+
 const CANVAS = document.getElementById('canvas1');
 const CTX = CANVAS.getContext('2d');
 const CANVAS_WIDTH = CANVAS.width = 800;
 const CANVAS_HEIGHT = CANVAS.height = 700;
+let gameSpeed = 5;
+
+const backgroundLayer1 = new Image();
+backgroundLayer1.src = '1.png';
+const backgroundLayer2 = new Image();
+backgroundLayer2.src = '2.png';
+const backgroundLayer3 = new Image();
+backgroundLayer3.src = '3.png';
+const backgroundLayer4 = new Image();
+backgroundLayer4.src = '4.png';
+const backgroundLayer5 = new Image();
+backgroundLayer5.src = '5.png';
+
+// async function setup () {
+//   let x = await loadImage ("Tile_01,png");
+//   image (x , 300,300);
+// }
+
 
 class Cat {
   constructor(name){
@@ -116,3 +136,18 @@ class Background{
 
   }
 }
+
+let x = 0;
+
+function animate(){
+  CTX.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  CTX.drawImage(backgroundLayer1, x, 0);
+  if (x < -1600){
+    x = 2400;
+  }
+  else {
+    x -= gameSpeed;
+  }
+  requestAnimationFrame(animate);
+}
+animate();
