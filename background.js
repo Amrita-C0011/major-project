@@ -25,7 +25,7 @@ window.addEventListener('load', function(){
         gameSpeed = e.target.value;
         showGameSpeed.innerHTML = e.target.value;
     
-    })
+    });
     class Layer{
       constructor(image, speedModifier){
         this.x = 0;
@@ -71,5 +71,5 @@ window.addEventListener('load', function(){
     }
     animate();
 
-})
+});
 
