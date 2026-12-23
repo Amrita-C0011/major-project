@@ -5,15 +5,15 @@ const CANVAS_HEIGHT = CANVAS.height = 700;
 let gameSpeed = 5;
 
 const backgroundLayer1 = new Image();
-backgroundLayer1.src = '1.png';
-const backgroundLayer2 = new Image();
-backgroundLayer2.src = '2.png';
-const backgroundLayer3 = new Image();
-backgroundLayer3.src = '3.png';
-const backgroundLayer4 = new Image();
-backgroundLayer4.src = '4.png';
-const backgroundLayer5 = new Image();
-backgroundLayer5.src = '5.png';
+backgroundLayer1.src = 'Background.png';
+// const backgroundLayer2 = new Image();
+// backgroundLayer2.src = '2.png';
+// const backgroundLayer3 = new Image();
+// backgroundLayer3.src = '3.png';
+// const backgroundLayer4 = new Image();
+// backgroundLayer4.src = '4.png';
+// const backgroundLayer5 = new Image();
+// backgroundLayer5.src = '5.png';
 
 // window.addEventListener('load', function(){
 //     const slider = document.getElementById("slider");
@@ -60,7 +60,7 @@ backgroundLayer5.src = '5.png';
     
     // const gameObjects = [LAYER1, LAYER2, LAYER3, LAYER4, LAYER5]
     function animate(){
-      CTX.drawImage(backgroundLayer2,0,0);
+      CTX.drawImage(backgroundLayer1,0,0);
       // CTX.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
       // gameObjects.forEach(object =>{
       //   object.update();
