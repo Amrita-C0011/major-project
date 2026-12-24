@@ -10,7 +10,7 @@
 // https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrolling tutorial
 
 let player, playing, groundSensor;
-let playerImg, bgImg, floorTile1, floorTile2, floorTile3, startScreen;
+let playerImg, bgImg, floorTile1, floorTile2, floorTile3, startScreen, coinImg;
 let tileSize = 16;
 let tileMap;
 let jump = 20;
@@ -31,6 +31,20 @@ function preload(){
   floorTile1 = loadImage("background assets/Tile_1.png"); 
   floorTile2 = loadImage("background assets/Tile_2.png"); 
   floorTile3 = loadImage("background assets/Tile_3.png"); 
+  coinImg = loadImage("background assets/Coin.png");
+
+  // creating the coins
+
+  coin = new Group();
+  coin.width = 32;
+  coin.height = 32;
+  coin.spriteSheet = coinImg;
+  coin.addAnis({
+    spin:{row:0, frames:9}
+  });
+  coin.tile = 'o';
+  coin.collider = 'static';
+  coin.rotationLock = true;
 }
 
 function setup () {
@@ -40,7 +54,10 @@ function setup () {
    world.gravity.y = 12;
    player.scale = 0.4;
    player.width = 8;
-   player.debug = true;
+   //remove coins
+   player.overlapping(coin,(p,c)=>{
+     c.remove();
+   });
 
    groundSensor = new Cat(player.x, player.y + player.height/2, player.width/2, 1);
    groundSenser.visible = false;
@@ -72,12 +89,17 @@ function setup () {
    f3.collider = 'static';
    f3.image = floorTile3;
 
+  coin.width = 16;
+  coin.height = 16;
+  coin.scale = 0.5;
+
+
    tileMap = new Tiles(
     [
       '..........',
       '..........',
       '..........',
-      '..........',
+      '.......oo.',
       'abc...abc.',
    ],
     tileSize,
@@ -96,6 +118,7 @@ function draw () {
     camera.y = player.y;
     player.visible = true;
     walkable.visible = true;
+    coin.visible = true;
     movement()
   }
   else {
@@ -103,6 +126,7 @@ function draw () {
     background(startScreen);
     player.visible = false;
     walkable.visible = false;
+    coins.visible = false;
     if(kb.presses('space')){
       playing = true;
     }
@@ -126,6 +150,11 @@ function movement(){
   }
   if(kb.pressing('space') && groundSensor.overlapping(walkable)){
     player.vel.y = jump;
+  }
+  if(player.y > 400){
+    player.speed = 0;
+    player.x = 48;
+    player.y = 50;
   }
   
 }
