@@ -10,33 +10,32 @@
 // https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrolling tutorial
 
 import { world } from "https://q5play.org/q5play.js";
-let player, playing, groundSensor;
-let playerImg, bgImg, floorTile1, floorTile2, floorTile3, startScreen, coinImg;
+let player, playing = false, groundSensor;
+let playerImg, floorTile1, floorTile2, floorTile3, startScreen, coinImg;
 let tileSize = 16;
-let tileMap;
+let coin, walkable, f1, f2, f3;
 let jump = -20;
+let score = 0;
+
+
+
+// music
+let backgroundMusic;
+let coinSound;
 
 function preload(){
-  player = new Cat(100, 100, 50, 50);
-  playerImg = loadImage("kitty_running.png");
-  player.spriteSheet = playerImg;
-  player.rotationLock = true;
-  player.friction = 0;
-  player.addAnis({
-    stand:{row:0, frames:1},
-    run:{row:0, frames:4},
-  });
-  player.ani = 'stand';
+  //load images
 
-  //load the rest of the images
+  playerImg = loadImage("kitty_running.png");
   floorTile1 = loadImage("Tile_01.png"); 
   floorTile2 = loadImage("Tile_02.png"); 
   floorTile3 = loadImage("Tile_03.png"); 
   coinImg = loadImage("Coin.png");
+  // startScreen = loadImage("");
 
   // creating the coins
-
-  let coin = new Group();
+  
+  coin = new Group();
   coin.width = 32;
   coin.height = 32;
   coin.spriteSheet = coinImg;
@@ -46,24 +45,44 @@ function preload(){
   coin.tile = 'o';
   coin.collider = 'static';
   coin.rotationLock = true;
+  
+  // loading sounds in
+  // backgroundMusic = loadSound("");
+  // coinSound = loadSound("");
+  
 }
 
-function setup () {
-   createCanvas(160, 160, P2D);
-   playing = false;
-   world.autoStep = false;
-   world.gravity.y = 12;
-   player.scale = 0.4;
+function setup() {
+  createCanvas(160, 160, P2D);
+  playing = false;
+  world.autoStep = false;
+  world.gravity.y = 12;
+
+  player = new Cat(100, 100, 50, 50);
+  player.spriteSheet = playerImg;
+  player.rotationLock = true;
+  player.friction = 0;
+  player.scale = 0.4;
+  player.addAnis({
+    stand:{row:0, frames:1},
+    run:{row:0, frames:4},
+  });
+  player.ani = 'stand';
+  
    player.width = 8;
    //remove coins
    player.overlapping(coin, (p,c)=>{
      c.remove();
+     if(coinSound){
+       coinSound.play();
+     }
+     score += 1;
    });
 
-   groundSensor = new Cat(player.x, player.y + player.height/2, player.width/2, 1);
+   groundSensor = new Sprite(player.x, player.y + player.height/2, player.width/2, 1);
    groundSensor.visible = false;
    groundSensor.mass = 0.1;
-   let joint = new GlueJoint(player,groundSensor);
+   let joint = new GlueJoint(player, groundSensor);
    joint.visible = false;
 
    walkable = new Group();
@@ -90,44 +109,59 @@ function setup () {
    f3.collider = 'static';
    f3.image = floorTile3;
 
-  coin.width = 16;
-  coin.height = 16;
-  coin.scale = 0.5;
+   coin.width = 16;
+   coin.height = 16;
+   coin.scale = 0.5;
 
 
-   tileMap = new Tiles(
-    [
-      '..........',
-      '..........',
-      '..........',
-      '.......oo.',
-      'abc...abc.',
-   ],
-    tileSize,
-    tileSize,
-    tileSize-1,
-    tileSize-1,
-  )
+    new Tiles(
+      [
+        '..........',
+        '..........',
+        '..........',
+        '.......oo.',
+        'abc...abc.',
+      ],
+      tileSize,
+      tileSize,
+      tileSize,
+      tileSize,
+    );
   playing = true;
  }
 
 function draw () {
   clear();
+
   if (playing){
+    if(backgroundMusic && !backgroundMusic.isPlaying()){
+      backgroundMusic.play();
+    };
     world.step();
+    
+    fill(0);
+    textSize(10);
+    text('Coins: ' + score, 5, 15);
+
     camera.x = player.x + 52;
     camera.y = player.y;
+
     player.visible = true;
     walkable.visible = true;
     coin.visible = true;
-    movement()
+    
+    movement();
   }
+
   else {
     // need startscreen image
-    background(startScreen);
+    // background(startScreen);
     player.visible = false;
     walkable.visible = false;
     coin.visible = false;
+    if(backgroundMusic && backgroundMusic.isPlaying()){
+      backgroundMusic.stop();
+    }
     if(kb.presses('space')){
       playing = true;
     }
@@ -136,12 +170,12 @@ function draw () {
 
 function movement(){
   if(kb.pressing('a')){
-    player.vel.x = -1;
+    player.vel.x = -1.5;
     player.ani = 'run';
     player.mirror.x = true;
   }
   else if(kb.pressing('d')){
-    player.vel.x = 1;
+    player.vel.x = 1.5;
     player.ani = 'run';
     player.mirror.x = false;
   }
@@ -153,7 +187,8 @@ function movement(){
     player.vel.y = jump;
   }
   if(player.y > 400){
-    player.speed = 0;
+    player.vel.x = 0;
+    player.vel.y = 0;
     player.x = 48;
     player.y = 50;
   }
@@ -161,66 +196,12 @@ function movement(){
 }
 
 class Cat extends Sprite {
-    constructor( x, y, height, width){
-      super(x,y,width,height);
+    constructor( x, y, width, height){
+      super(x, y, width, height);
       this.livesCount = 3; 
   }
-  
-  display(){
-  
-  }
-
-  
-  move(){
-    
-  }
-  
-  attack(){
-
-  }
-  
-  isDead(){
-
-  }
-
-  lives(){
-
-  }
 }
 
-class Coin{
-  constructor(x, y){
-    this.coinX = x;
-    this.coinY = y;
-    // this.coinHeight = ;
-    // this.coinWidth = ;
-  }
-
-  display(){
-
-  }
-
-  collected(){
-
-  }
-}
-
-class Enemies{
-  constructor(){
-
-  }
-
-  display(){
-
-  }
-
-  attack(){
-
-  }
-
-  isDead(){
-
-  }
-}
-
-
+window.preload = preload;
+window.setup = setup;
+window.draw = draw; 
