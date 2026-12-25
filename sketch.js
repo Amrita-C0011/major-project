@@ -9,15 +9,16 @@
 // https://brm.io/matter-js/docs/ - matterJS references 
 // https://www.youtube.com/watcMg7ibYWhjPIh?v= - parallax scrolling tutorial
 
+import { world } from "https://q5play.org/q5play.js";
 let player, playing, groundSensor;
 let playerImg, bgImg, floorTile1, floorTile2, floorTile3, startScreen, coinImg;
 let tileSize = 16;
 let tileMap;
-let jump = 20;
+let jump = -20;
 
 function preload(){
   player = new Cat(100, 100, 50, 50);
-  //playerImg = loadImage("");
+  playerImg = loadImage("kitty_running.png");
   player.spriteSheet = playerImg;
   player.rotationLock = true;
   player.friction = 0;
@@ -28,14 +29,14 @@ function preload(){
   player.ani = 'stand';
 
   //load the rest of the images
-  floorTile1 = loadImage("background assets/Tile_1.png"); 
-  floorTile2 = loadImage("background assets/Tile_2.png"); 
-  floorTile3 = loadImage("background assets/Tile_3.png"); 
-  coinImg = loadImage("background assets/Coin.png");
+  floorTile1 = loadImage("Tile_01.png"); 
+  floorTile2 = loadImage("Tile_02.png"); 
+  floorTile3 = loadImage("Tile_03.png"); 
+  coinImg = loadImage("Coin.png");
 
   // creating the coins
 
-  coin = new Group();
+  let coin = new Group();
   coin.width = 32;
   coin.height = 32;
   coin.spriteSheet = coinImg;
@@ -48,19 +49,19 @@ function preload(){
 }
 
 function setup () {
-   createCanvas(160, 160, 'pixelated x4');
+   createCanvas(160, 160, P2D);
    playing = false;
    world.autoStep = false;
    world.gravity.y = 12;
    player.scale = 0.4;
    player.width = 8;
    //remove coins
-   player.overlapping(coin,(p,c)=>{
+   player.overlapping(coin, (p,c)=>{
      c.remove();
    });
 
    groundSensor = new Cat(player.x, player.y + player.height/2, player.width/2, 1);
-   groundSenser.visible = false;
+   groundSensor.visible = false;
    groundSensor.mass = 0.1;
    let joint = new GlueJoint(player,groundSensor);
    joint.visible = false;
@@ -126,7 +127,7 @@ function draw () {
     background(startScreen);
     player.visible = false;
     walkable.visible = false;
-    coins.visible = false;
+    coin.visible = false;
     if(kb.presses('space')){
       playing = true;
     }
@@ -159,29 +160,25 @@ function movement(){
   
 }
 
-class Cat {
-  constructor( x, y, height, width){
-    
-    this.catX = x;
-    this.catY = y;
-    this.catHeight = height;
-    this.catWidth = width;
-
-
+class Cat extends Sprite {
+    constructor( x, y, height, width){
+      super(x,y,width,height);
+      this.livesCount = 3; 
   }
   
   display(){
   
   }
 
+  
+  move(){
+    
+  }
+  
   attack(){
 
   }
-
-  move(){
   
-  }
-
   isDead(){
 
   }
